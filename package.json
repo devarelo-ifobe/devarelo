@@ -1,0 +1,21 @@
+{
+  "name": "zentrix-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portal corporativo de Zentrix Technologies con Bootstrap",
+  "scripts": {
+    "start": "node server.cjs",
+    "build:pages": "node scripts/generar-paginas.cjs",
+    "check": "node scripts/verificar.cjs && node scripts/verificar-contacto.cjs && node scripts/verificar-trabaja.cjs && node scripts/verificar-panel.cjs && node scripts/verificar-apps-script.cjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.8"
+  }
+}
