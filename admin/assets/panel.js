@@ -1,7 +1,9 @@
 (() => {
+ const portalBase=new URL('../../',document.currentScript.src).pathname;
  const page=document.body.dataset.adminPage;
  const $=id=>document.getElementById(id);
  $('auth-form')?.addEventListener('submit',event=>event.preventDefault());
+ const localLinks=html=>html.replaceAll('${portalBase}',portalBase);
  const e=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const icon=name=>`<i class="bi bi-${name}" aria-hidden="true"></i>`;
  const labels={nueva:'Nueva',en_revision:'En revisión',preseleccionada:'Preseleccionada',seleccionada:'Seleccionada',no_seleccionada:'No seleccionada',retirada:'Retirada',borrador:'Borrador',abierta:'Publicada',cerrada:'Cerrada',pendiente:'Pendiente',enviando:'Enviando',enviado:'Enviado',fallido:'Fallido'};
@@ -13,46 +15,46 @@
  let csrf='',noticeTimer;
  function notice(text,error=false){const node=$('admin-notice');if(!node)return;clearTimeout(noticeTimer);node.textContent=text;node.classList.toggle('error',error);node.hidden=false;noticeTimer=setTimeout(()=>node.hidden=true,6500);}
  async function api(route,{method='GET',body}={}){
-  let result;try{result=await window.zentrixAPI(route,{method,body});}catch(error){if(error.status===401&&!['login','activar'].includes(page))window.location.href='/admin/login.html';throw error;}
+  let result;try{result=await window.zentrixAPI(route,{method,body});}catch(error){if(error.status===401&&!['login','activar'].includes(page))window.location.href=portalBase+'admin/login.html';throw error;}
   return result;
  }
  const updateCollectionCount=count=>{const node=$('collection-count');if(node)node.textContent=count+' '+(count===1?'registro':'registros');};
  const formObject=form=>Object.fromEntries(new FormData(form));
- const alertBox=(text,success=false)=>`<div class="admin-alert${success?' success':''}">${icon(success?'check2-circle':'info-circle')}<span>${text}</span></div>`;
+ const alertBox=(text,success=false)=>localLinks(`<div class="admin-alert${success?' success':''}">${icon(success?'check2-circle':'info-circle')}<span>${text}</span></div>`);
  async function authenticate(){
-  if(page==='activar'){window.location.replace('/admin/login.html');return false;}
+  if(page==='activar'){window.location.replace(portalBase+'admin/login.html');return false;}
   const state=await api('/auth/session');csrf=state.csrf;
   if(['login','activar'].includes(page)){
-   if(state.authenticated){window.location.replace('/admin/resumen.html');return false;}
+   if(state.authenticated){window.location.replace(portalBase+'admin/resumen.html');return false;}
    const form=$('auth-form');
    if(page==='activar'&&(!state.setupRequired||!new URLSearchParams(location.search).get('token'))){$('auth-status').textContent=state.setupRequired?'Abre el enlace privado de activación que se creó en tu equipo.':'La cuenta ya está creada. Inicia sesión.';form.querySelector('button[type=submit]').disabled=true;return false;}
    if(page==='login'&&state.setupRequired)$('auth-status').textContent='Primero activa el panel desde el archivo privado de primer acceso.';
    form.addEventListener('submit',async event=>{
     event.preventDefault();if(!form.reportValidity())return;const button=form.querySelector('button[type=submit]');button.disabled=true;$('auth-status').textContent='Comprobando acceso…';
-    try{const body=formObject(form);if(page==='activar')body.activationToken=new URLSearchParams(location.search).get('token');await api(page==='activar'?'/auth/setup':'/auth/login',{method:'POST',body});window.location.replace('/admin/resumen.html');}catch(error){$('auth-status').textContent=error.message;button.disabled=false;}
+    try{const body=formObject(form);if(page==='activar')body.activationToken=new URLSearchParams(location.search).get('token');await api(page==='activar'?'/auth/setup':'/auth/login',{method:'POST',body});window.location.replace(portalBase+'admin/resumen.html');}catch(error){$('auth-status').textContent=error.message;button.disabled=false;}
    });return false;
   }
-  if(!state.authenticated){window.location.replace('/admin/login.html');return false;}
+  if(!state.authenticated){window.location.replace(portalBase+'admin/login.html');return false;}
   $('admin-username').textContent=state.user.username;
-  $('logout').addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST',body:{}});window.location.replace('/admin/login.html');}catch(error){notice(error.message,true);}});
-  $('admin-global-search').addEventListener('submit',event=>{event.preventDefault();window.location.href='/admin/postulaciones.html?q='+encodeURIComponent(new FormData(event.currentTarget).get('q')||'');});
+  $('logout').addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST',body:{}});window.location.replace(portalBase+'admin/login.html');}catch(error){notice(error.message,true);}});
+  $('admin-global-search').addEventListener('submit',event=>{event.preventDefault();window.location.href=portalBase+'admin/postulaciones.html?q='+encodeURIComponent(new FormData(event.currentTarget).get('q')||'');});
   return true;
  }
  async function overview(){
   const [data,applications]=await Promise.all([api('/admin/resumen'),api('/admin/postulaciones')]);
   const today=$('admin-today');if(today)today.textContent=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'America/Bogota'}).format(new Date());
   const pipeline=$('pipeline-summary');if(pipeline)pipeline.innerHTML=['nueva','en_revision','preseleccionada','seleccionada','no_seleccionada','retirada'].map(state=>{const count=applications.filter(row=>row.status===state).length;const percent=applications.length?Math.round(count/applications.length*100):0;return `<div class="workspace-stage"><div class="workspace-stage-heading"><span>${e(labels[state])}</span><strong>${count}</strong></div><div class="workspace-stage-track" role="progressbar" aria-label="${e(labels[state])}" aria-valuemin="0" aria-valuemax="${Math.max(1,applications.length)}" aria-valuenow="${count}"><span style="width:${percent}%"></span></div></div>`;}).join('');
-  $('dashboard-metrics').innerHTML=[['briefcase','Ofertas publicadas',data.counts.ofertas,'Visibles en el portal'],['people','Postulaciones',data.counts.postulaciones,`${data.counts.nuevas} por revisar`],['person-check','Seleccionadas',data.counts.seleccionadas,'Decisiones de tu equipo'],['collection','Banco de talento',data.counts.banco,'Perfiles autorizados']].map(([i,label,count,sub])=>`<article class="admin-metric"><div class="admin-metric-top"><span>${label}</span>${icon(i)}</div><strong>${count}</strong><small>${sub}</small></article>`).join('');
+  $('dashboard-metrics').innerHTML=[['clipboard-check','Solicitudes de clientes',data.counts.solicitudes||0,`${data.counts.solicitudes_pendientes||0} en seguimiento`],['briefcase','Ofertas publicadas',data.counts.ofertas,'Visibles en el portal'],['people','Postulaciones',data.counts.postulaciones,`${data.counts.nuevas} por revisar`],['person-check','Seleccionadas',data.counts.seleccionadas,'Decisiones de tu equipo'],['collection','Banco de talento',data.counts.banco,'Perfiles autorizados']].map(([i,label,count,sub])=>`<article class="admin-metric"><div class="admin-metric-top"><span>${label}</span>${icon(i)}</div><strong>${count}</strong><small>${sub}</small></article>`).join('');
   if(data.counts.nuevas){$('sidebar-new-count').textContent=data.counts.nuevas;$('sidebar-new-count').hidden=false;}
-  if(!data.smtpConfigured)$('mail-setup-notice').innerHTML=alertBox('Conecta el envío de correo para notificar a los candidatos. Las confirmaciones permanecen pendientes. <a href="/admin/configuracion.html">Configurar correo '+icon('arrow-right')+'</a>');
-  $('recent-applications').innerHTML=data.recent.length?data.recent.map(row=>`<tr><td>${person(row,'/admin/postulaciones.html?id='+encodeURIComponent(row.id))}</td><td>${e(areas[row.area])}</td><td>${badge(row.status)}</td><td>${date(row.created_at)}</td></tr>`).join(''):empty(4,'Las nuevas postulaciones aparecerán aquí.','people');
+  if(!data.smtpConfigured)$('mail-setup-notice').innerHTML=alertBox('Conecta el envío de correo para notificar a los candidatos. Las confirmaciones permanecen pendientes. <a href="${portalBase}admin/configuracion.html">Configurar correo '+icon('arrow-right')+'</a>');
+  $('recent-applications').innerHTML=data.recent.length?data.recent.map(row=>`<tr><td>${person(row,portalBase+'admin/postulaciones.html?id='+encodeURIComponent(row.id))}</td><td>${e(areas[row.area])}</td><td>${badge(row.status)}</td><td>${date(row.created_at)}</td></tr>`).join(''):empty(4,'Las nuevas postulaciones aparecerán aquí.','people');
  }
  let offers=[];
  function renderOffers(){
   const search=$('offers-search').value.toLowerCase(),state=$('offers-state').value;
   const filtered=offers.filter(offer=>(!state||offer.estado===state)&&`${offer.titulo} ${areas[offer.area]}`.toLowerCase().includes(search));
   updateCollectionCount(filtered.length);
-  $('offers-table').innerHTML=filtered.length?filtered.map(offer=>`<tr><td><strong>${e(offer.titulo)}</strong><small>${e(offer.id)}</small></td><td>${e(areas[offer.area])}</td><td>${badge(offer.estado)}</td><td>${offer.postulaciones}</td><td>${date(offer.updated_at)}</td><td><button class="row-action" data-offer-edit="${e(offer.id)}">${icon('pencil-square')}Editar</button>${offer.estado!=='borrador'?` <a class="row-action" href="/html/trabaja-con-nosotros/trabaja-con-nosotros.html?oferta=${encodeURIComponent(offer.id)}#oportunidades" target="_blank" rel="noopener" aria-label="Ver oferta publicada">${icon('box-arrow-up-right')}</a>`:''}</td></tr>`).join(''):empty(6,offers.length?'No hay ofertas que coincidan.':'Aún no has creado ofertas. Empieza con “Crear oferta”.','briefcase');
+  $('offers-table').innerHTML=filtered.length?filtered.map(offer=>`<tr><td><strong>${e(offer.titulo)}</strong><small>${e(offer.id)}</small></td><td>${e(areas[offer.area])}</td><td>${badge(offer.estado)}</td><td>${offer.postulaciones}</td><td>${date(offer.updated_at)}</td><td><button class="row-action" data-offer-edit="${e(offer.id)}">${icon('pencil-square')}Editar</button>${offer.estado!=='borrador'?` <a class="row-action" href="${portalBase}html/trabaja-con-nosotros/trabaja-con-nosotros.html?oferta=${encodeURIComponent(offer.id)}#oportunidades" target="_blank" rel="noopener" aria-label="Ver oferta publicada">${icon('box-arrow-up-right')}</a>`:''}</td></tr>`).join(''):empty(6,offers.length?'No hay ofertas que coincidan.':'Aún no has creado ofertas. Empieza con “Crear oferta”.','briefcase');
  }
  function openOffer(id){
   const form=$('offer-form');for(const input of form.elements){if(input.name){input.setCustomValidity('');input.classList.remove('is-invalid');input.removeAttribute('aria-invalid');}}form.reset();form.dataset.editing=id||'';$('offer-form-status').textContent='';
@@ -100,12 +102,12 @@
  }
  async function bankPage(){
   let rows=[];
-  function render(){const search=$('bank-search').value.toLowerCase(),filtered=rows.filter(row=>`${row.name} ${row.email} ${row.company}`.toLowerCase().includes(search));updateCollectionCount(filtered.length);$('bank-table').innerHTML=filtered.length?filtered.map(row=>`<tr><td><strong>${e(row.name)}</strong><small>Perfil autorizado</small></td><td>${e(row.email)}<small>${e(row.phone)}</small></td><td>${e(row.company||'—')}</td><td>${row.applications}</td><td>${date(row.updated_at)}</td><td><a class="row-action" href="/admin/postulaciones.html?q=${encodeURIComponent(row.email)}">Ver perfil</a> <button class="row-action" data-bank-remove="${e(row.id)}" aria-label="Retirar del banco">${icon('archive')}</button></td></tr>`).join(''):empty(6,'El banco mostrará los perfiles que incorpores después de revisarlos.','collection');}
+  function render(){const search=$('bank-search').value.toLowerCase(),filtered=rows.filter(row=>`${row.name} ${row.email} ${row.company}`.toLowerCase().includes(search));updateCollectionCount(filtered.length);$('bank-table').innerHTML=filtered.length?filtered.map(row=>`<tr><td><strong>${e(row.name)}</strong><small>Perfil autorizado</small></td><td>${e(row.email)}<small>${e(row.phone)}</small></td><td>${e(row.company||'—')}</td><td>${row.applications}</td><td>${date(row.updated_at)}</td><td><a class="row-action" href="${portalBase}admin/postulaciones.html?q=${encodeURIComponent(row.email)}">Ver perfil</a> <button class="row-action" data-bank-remove="${e(row.id)}" aria-label="Retirar del banco">${icon('archive')}</button></td></tr>`).join(''):empty(6,'El banco mostrará los perfiles que incorpores después de revisarlos.','collection');}
   async function load(){rows=await api('/admin/banco');render();}await load();$('bank-search').addEventListener('input',render);
   $('bank-table').addEventListener('click',async event=>{const button=event.target.closest('[data-bank-remove]');if(!button||!window.confirm('¿Retirar este perfil del banco? Sus postulaciones se conservarán.'))return;try{await api('/admin/banco/'+button.dataset.bankRemove,{method:'PUT',body:{}});await load();notice('Perfil retirado del banco.');}catch(error){notice(error.message,true);}});
  }
  async function mailPage(){
-  async function load(){const data=await api('/admin/correos');$('process-mail').disabled=!data.configured;$('mail-status-banner').innerHTML=data.configured?alertBox('El canal de envío está configurado. Consulta el estado de cada mensaje en el historial.',true):alertBox('El envío aún no está conectado. Los mensajes se conservan en cola. <a href="/admin/configuracion.html">Configurar correo</a>');$('mail-table').innerHTML=data.jobs.length?data.jobs.map(job=>`<tr><td><strong>${e(job.recipient)}</strong></td><td>${e(job.subject)}<small>${e(job.error||({acuse:'Recepción y validación de correo',seleccion:'Notificación de selección',aviso_interno:'Aviso al equipo'}[job.kind]||job.kind))}</small></td><td>${badge(job.status)}</td><td>${job.attempts}</td><td>${date(job.sent_at||job.created_at)}</td><td>${job.status==='fallido'?`<button class="row-action" data-mail-retry="${e(job.id)}">${icon('arrow-repeat')}Reintentar</button>`:'—'}</td></tr>`).join(''):empty(6,'Las confirmaciones y notificaciones aparecerán aquí.','envelope');}
+  async function load(){const data=await api('/admin/correos');$('process-mail').disabled=!data.configured;$('mail-status-banner').innerHTML=data.configured?alertBox('El canal de envío está configurado. Consulta el estado de cada mensaje en el historial.',true):alertBox('El envío aún no está conectado. Los mensajes se conservan en cola. <a href="${portalBase}admin/configuracion.html">Configurar correo</a>');$('mail-table').innerHTML=data.jobs.length?data.jobs.map(job=>`<tr><td><strong>${e(job.recipient)}</strong></td><td>${e(job.subject)}<small>${e(job.error||({acuse:'Recepción y validación de correo',seleccion:'Notificación de selección',aviso_interno:'Aviso al equipo',solicitud_interna:'Nueva solicitud de servicio',solicitud_acuse:'Recibido de solicitud',solicitud_seguimiento:'Seguimiento al cliente',solicitud_profesional:'Notificaci?n al profesional',solicitud_equipo:'Seguimiento para Zentrix'}[job.kind]||job.kind))}</small></td><td>${badge(job.status)}</td><td>${job.attempts}</td><td>${date(job.sent_at||job.created_at)}</td><td>${job.status==='fallido'?`<button class="row-action" data-mail-retry="${e(job.id)}">${icon('arrow-repeat')}Reintentar</button>`:'—'}</td></tr>`).join(''):empty(6,'Las confirmaciones y notificaciones aparecerán aquí.','envelope');}
   await load();$('process-mail').addEventListener('click',async event=>{event.currentTarget.disabled=true;try{const result=await api('/admin/correos/procesar',{method:'POST',body:{}});notice(result.configured?`Se procesaron ${result.processed} mensajes. Consulta sus estados.`:'Configura el envío antes de procesar mensajes.');await load();}catch(error){notice(error.message,true);}finally{await load();}});
   $('mail-table').addEventListener('click',async event=>{const button=event.target.closest('[data-mail-retry]');if(!button)return;button.disabled=true;try{await api('/admin/correos/'+button.dataset.mailRetry+'/reintentar',{method:'POST',body:{}});await load();notice('Mensaje pendiente de un nuevo intento.');}catch(error){notice(error.message,true);button.disabled=false;}});
  }
@@ -113,8 +115,8 @@
   const config=await api('/admin/configuracion');
   $('mail-channel-status').textContent=config.configured?'Canal disponible. Puedes consultar su cuota antes de procesar los mensajes.':'El canal requiere atenci?n. Comprueba su disponibilidad para conocer el estado.';
   $('verify-smtp').addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;$('settings-status').textContent='Consultando disponibilidad?';try{const result=await api('/admin/configuracion/verificar',{method:'POST',body:{}});$('settings-status').textContent=result.message;}catch(error){$('settings-status').textContent=error.message;}finally{button.disabled=false;}});
-  $('password-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const button=form.querySelector('button[type=submit]');button.disabled=true;try{await api('/auth/password',{method:'POST',body:formObject(form)});form.reset();window.location.replace('/admin/login.html');}catch(error){$('password-status').textContent=error.message;}finally{button.disabled=false;}});
+  $('password-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const button=form.querySelector('button[type=submit]');button.disabled=true;try{await api('/auth/password',{method:'POST',body:formObject(form)});form.reset();window.location.replace(portalBase+'admin/login.html');}catch(error){$('password-status').textContent=error.message;}finally{button.disabled=false;}});
  }
 
- (async()=>{if(!await authenticate())return;const handlers={resumen:overview,ofertas:offerPage,postulaciones:applications,'banco-talento':bankPage,correos:mailPage,configuracion:settings};await handlers[page]?.();})().catch(error=>{if($('auth-status'))$('auth-status').textContent=error.message;else notice(error.message,true);});
+ (async()=>{if(!await authenticate())return;const handlers={solicitudes:()=>window.initZentrixRequests({api,notice}),resumen:overview,ofertas:offerPage,postulaciones:applications,'banco-talento':bankPage,correos:mailPage,configuracion:settings};await handlers[page]?.();})().catch(error=>{if($('auth-status'))$('auth-status').textContent=error.message;else notice(error.message,true);});
 })();
