@@ -5,7 +5,7 @@ renderPage({
   file: 'html/manuales/manuales.html',
   id: 'manuales',
   title: 'Manuales de uso',
-  description: 'Consulta y descarga el manual de uso de Zima360, Nube Pharma, Certisoft e Inventory.',
+  description: 'Consulta y descarga los manuales de nuestros sistemas. Guía de uso de Certisoft disponible en PDF.',
   body: heading + fs.readFileSync('scripts/plantillas/manuales.html', 'utf8'),
   scripts: ['js/manuales.js']
 });
