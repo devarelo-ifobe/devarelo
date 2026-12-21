@@ -6,7 +6,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.navbar') && nav.cla
 
 // Búsqueda local: solo enlaza al contenido real publicado en el portal.
 const searchEntries = [
-  ['Manuales de uso', 'Consulta el manual completo de nuestros sistemas en PDF.', 'html/manuales/manuales.html', 'ayuda manuales instrucciones pdf zima360 nube pharma certisoft inventory'],
+  ['Solicitar una visita o software a medida', 'Comparte tu necesidad y recibe una referencia por correo.', 'html/solicitudes/solicitudes.html', 'solicitud visita diagnostico software especializado proyecto cotizacion medida'],
+  ['Privacidad', 'Tratamiento de datos personales y derechos del titular.', 'html/privacidad/privacidad.html', 'privacidad datos personales ifobe politica habeas data'],
+  ['PQRS', 'Prepara una petición, queja, reclamo o sugerencia.', 'html/pqrs/pqrs.html', 'pqrs peticion queja reclamo sugerencia ayuda atencion'],
+  ['Manuales de uso', 'Consulta el manual completo de nuestros sistemas en PDF.', 'html/manuales/manuales.html', 'ayuda manuales instrucciones pdf zima360 nubefarma certisoft inventory'],
   ['Desarrollo de aplicaciones', 'Sistemas a medida para tu operación.', 'html/servicios/desarrollo-aplicaciones/desarrollo-aplicaciones.html', 'software desarrollo sistemas aplicaciones medida escritorio movil'],
   ['Desarrollo web', 'Sitios, portales y herramientas accesibles desde el navegador.', 'html/servicios/desarrollo-web/desarrollo-web.html', 'web aplicaciones sitios paginas portales plataformas'],
   ['Automatización e integración', 'Conecta herramientas y reduce tareas repetitivas.', 'html/servicios/automatizacion/automatizacion.html', 'automatizacion integracion procesos tareas'],

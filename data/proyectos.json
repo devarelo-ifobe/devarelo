@@ -1,0 +1,46 @@
+[
+  {
+    "slug":"zima360","nombre":"Zima360","categoria":"recaudo","area":"Recaudo y planillas","icono":"cash-stack","tipo":"producto",
+    "resumen":"Gestión de recaudo y creación de planillas de dineros asociados a transportadoras.",
+    "descripcion":"Zima360 está orientado a la gestión de recaudo y a la creación de planillas para los dineros de transportadoras en la operación de SIMA Seguridad LTDA. Su enfoque está en organizar esta información dentro de un software dedicado al proceso.",
+    "dirigido":"Equipos que gestionan recaudos y planillas de transportadoras.",
+    "contexto":"Desarrollado para la operación de SIMA Seguridad LTDA.",
+    "enfoque":"Organizar la gestión de recaudo y la elaboración de planillas.",
+    "funcionalidades":["Gestión de información de recaudo.","Creación de planillas para dineros de transportadoras.","Apoyo al control de los valores que forman parte de esa operación."],
+    "beneficios":["Información de recaudo organizada alrededor de un proceso concreto.","Una herramienta enfocada en la elaboración de planillas.","Una base de consulta para evaluar necesidades similares de tu empresa."],
+    "logo":"assets/images/proyectos/zima360/logo-zima360.png","url":null,"resultados":[],"imagenes":[]
+  },
+  {
+    "slug":"nubeframa","nombre":"Nubefarma","categoria":"farmacias","area":"Facturación para farmacias","icono":"receipt","tipo":"producto",
+    "resumen":"Software de facturación electrónica para farmacias de barrio.",
+    "descripcion":"Nubefarma se enfoca en la facturación electrónica de farmacias de barrio. Su propuesta está dirigida a este tipo de negocio y a las necesidades de su operación de facturación.",
+    "dirigido":"Farmacias de barrio que necesitan una herramienta de facturación electrónica.",
+    "contexto":"Una solución enfocada en la operación de farmacias de barrio.",
+    "enfoque":"Facilitar la gestión de la facturación electrónica de la farmacia.",
+    "funcionalidades":["Facturación electrónica para farmacias.","Gestión de la facturación en una herramienta enfocada en este tipo de establecimiento."],
+    "beneficios":["Una propuesta enfocada en farmacias de barrio.","Información comercial clara para evaluar si la solución se adapta a tu negocio.","Un punto de partida para conversar sobre tus necesidades de facturación."],
+    "logo":"assets/images/proyectos/nubeframa/logo-nubefarma.png","url":null,"resultados":[],"imagenes":[]
+  },
+  {
+    "slug":"certisoft","nombre":"Certisoft","categoria":"certificados","area":"Certificados de recaudo","icono":"patch-check","tipo":"producto",
+    "resumen":"Gestión y emisión de certificados de recaudo, con comparación de valores entregados por los bancos.",
+    "descripcion":"Certisoft permite gestionar y emitir certificados de los valores de recaudo de SIMA Seguridad LTDA. El proceso contempla la comparación de esos valores con los entregados por los bancos, como parte de la información utilizada para la certificación.",
+    "dirigido":"Equipos encargados de gestionar certificados y comparar valores de recaudo.",
+    "contexto":"Desarrollado para la operación de certificación de SIMA Seguridad LTDA.",
+    "enfoque":"Organizar la emisión de certificados y la comparación de los valores de recaudo.",
+    "funcionalidades":["Gestión de certificados de valores de recaudo.","Emisión de certificados para SIMA Seguridad LTDA.","Comparación de valores de recaudo con los valores entregados por los bancos."],
+    "beneficios":["Una herramienta dedicada a la gestión de certificados.","El proceso de certificación relacionado con la comparación de valores.","Un enfoque específico para operaciones con recaudos y entregas bancarias."],
+    "logo":"assets/images/proyectos/certisoft/logo-certisoft.png","url":null,"resultados":[],"imagenes":[]
+  },
+  {
+    "slug":"inventori","nombre":"Inventory","categoria":"inventarios","area":"Inventarios para pymes","icono":"boxes","tipo":"producto",
+    "resumen":"Software de inventario sencillo, ligero y económico para pequeñas y medianas empresas.",
+    "descripcion":"Inventory está dirigido a pequeñas y medianas empresas que están comenzando y necesitan gestionar su inventario con una solución de alcance sencillo. Su propuesta prioriza un software ligero y un enfoque económico, sin exigir una herramienta de gran complejidad para empezar.",
+    "dirigido":"Pequeñas y medianas empresas que están iniciando su operación.",
+    "contexto":"Pensado para negocios que necesitan empezar a organizar su inventario.",
+    "enfoque":"Control de inventario con una propuesta sencilla, ligera y económica.",
+    "funcionalidades":["Gestión del inventario de pequeñas y medianas empresas.","Organización del control de existencias.","Un alcance sencillo, enfocado en negocios que están comenzando."],
+    "beneficios":["Una propuesta ajustada a empresas en sus primeras etapas.","Menor complejidad para abordar la gestión de inventario.","Un enfoque ligero y económico; las condiciones se consultan según la necesidad."],
+    "logo":"assets/images/proyectos/inventori/logo-inventori.png","url":null,"resultados":[],"imagenes":[]
+  }
+]

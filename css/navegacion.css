@@ -1,4 +1,9 @@
 /* El nombre de cada sección navega a su HTML; la flecha abre sus opciones. */
+#site-header{position:sticky;top:0;z-index:1020;background:var(--menu-bg)}
+#site-header .site-header{box-shadow:0 3px 14px #0a1f4408}
+html{scroll-padding-top:160px}
+#contenido{scroll-margin-top:160px}
+@media(max-width:991.98px){#main-nav{max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto}html{scroll-padding-top:130px}#contenido{scroll-margin-top:130px}}
 .nav-with-submenu{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 .nav-dropdown-toggle{border:0;background:transparent;color:#344b6a;min-width:30px;min-height:40px;padding:8px;display:inline-flex;align-items:center;justify-content:center}
 .nav-dropdown-toggle::after{margin-left:0}

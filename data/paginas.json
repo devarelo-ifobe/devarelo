@@ -1,0 +1,91 @@
+[
+  {
+    "id": "inicio",
+    "file": "index.html"
+  },
+  {
+    "id": "servicios",
+    "file": "html/servicios/servicios.html",
+    "anterior": "html/servicios/index.html"
+  },
+  {
+    "id": "soluciones",
+    "file": "html/soluciones/soluciones.html",
+    "anterior": "html/soluciones/index.html"
+  },
+  {
+    "id": "nosotros",
+    "file": "html/nosotros/nosotros.html",
+    "anterior": "html/nosotros/index.html"
+  },
+  {
+    "id": "contacto",
+    "file": "html/contacto/contacto.html",
+    "anterior": "html/contacto/index.html"
+  },
+  {
+    "id": "filiales",
+    "file": "html/filiales/filiales.html",
+    "anterior": "html/filiales/index.html"
+  },
+  {
+    "id": "desarrollo-web",
+    "file": "html/servicios/desarrollo-web/desarrollo-web.html",
+    "anterior": "html/servicios/desarrollo-web/index.html"
+  },
+  {
+    "id": "desarrollo-aplicaciones",
+    "file": "html/servicios/desarrollo-aplicaciones/desarrollo-aplicaciones.html",
+    "anterior": "html/servicios/desarrollo-aplicaciones/index.html"
+  },
+  {
+    "id": "automatizacion",
+    "file": "html/servicios/automatizacion/automatizacion.html",
+    "anterior": "html/servicios/automatizacion/index.html"
+  },
+  {
+    "id": "zima360",
+    "file": "html/filiales/zima360/zima360.html",
+    "anterior": "html/filiales/zima360/index.html"
+  },
+  {
+    "id": "nube-pharma",
+    "file": "html/filiales/nubeframa/nube-pharma.html",
+    "anterior": "html/filiales/nubeframa/index.html"
+  },
+  {
+    "id": "certisoft",
+    "file": "html/filiales/certisoft/certisoft.html",
+    "anterior": "html/filiales/certisoft/index.html"
+  },
+  {
+    "id": "inventory",
+    "file": "html/filiales/inventori/inventory.html",
+    "anterior": "html/filiales/inventori/index.html"
+  },
+  {
+    "id": "trabaja-con-nosotros",
+    "file": "html/trabaja-con-nosotros/trabaja-con-nosotros.html",
+    "anterior": "html/trabaja-con-nosotros/index.html"
+  },
+  {
+    "id": "confirmar-correo",
+    "file": "html/trabaja-con-nosotros/confirmar-correo.html"
+  },
+  {
+    "id": "pqrs",
+    "file": "html/pqrs/pqrs.html"
+  },
+  {
+    "id": "manuales",
+    "file": "html/manuales/manuales.html"
+  },
+  {
+    "id": "privacidad",
+    "file": "html/privacidad/privacidad.html"
+  },
+  {
+    "id": "solicitudes",
+    "file": "html/solicitudes/solicitudes.html"
+  }
+]
