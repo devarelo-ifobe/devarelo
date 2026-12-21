@@ -33,3 +33,4 @@ require('./generar-trabaja.cjs');
 require('./generar-confirmacion.cjs');
 require('./generar-panel.cjs');
 require('./generar-compatibilidad.cjs');
+require('./generar-sitemap.cjs');
