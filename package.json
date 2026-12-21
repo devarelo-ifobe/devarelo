@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.cjs",
     "build:pages": "node scripts/generar-paginas.cjs",
-    "check": "node scripts/verificar.cjs && node scripts/verificar-contacto.cjs && node scripts/verificar-trabaja.cjs && node scripts/verificar-panel.cjs && node scripts/verificar-apps-script.cjs"
+    "check": "node scripts/verificar.cjs && node scripts/verificar-contacto.cjs && node scripts/verificar-solicitudes.cjs && node scripts/verificar-trabaja.cjs && node scripts/verificar-panel.cjs && node scripts/verificar-apps-script.cjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

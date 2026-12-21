@@ -1,0 +1,30 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('node:assert/strict');
+const code = fs.readFileSync('js/solicitudes.js','utf8');
+async function run() {
+  const makeNode = () => ({disabled:false,hidden:false,value:'',checked:true,handlers:{},addEventListener(name,fn){this.handlers[name]=fn;},setAttribute(){},removeAttribute(){}});
+  const ids=['request-form','request-visit','request-software','request-address','request-mode','request-status','request-submit','request-date','request-address-wrap'];
+  const nodes=Object.fromEntries(ids.map(id=>[id,makeNode()]));
+  const type=makeNode(),consent=makeNode();type.value='visita';
+  const form=nodes['request-form'];
+  form.elements=[type,consent,nodes['request-mode'],nodes['request-submit']];
+  form.elements.tipo=type;form.elements.consentimiento=consent;form.reportValidity=()=>true;
+  nodes['request-mode'].value='virtual';
+  let fail=true,uuid=0;const calls=[];
+  const context={Date,FormData:class {constructor(){return new Map(Object.entries({tipo:type.value,nombre:'Cliente',correo:'cliente@example.com',telefono:'3001234567',ciudad:'Caucasia',mensaje:'Necesitamos un sistema para organizar ventas.',modalidad:nodes['request-mode'].value}));}},document:{getElementById:id=>nodes[id]},window:{crypto:{randomUUID:()=>`ref-${++uuid}`},zentrixAPI:async(route,options)=>{calls.push({route,...options});if(fail)throw Error('Conexión interrumpida');return {accepted:true,reference:'solicitud-ref',confirmationStatus:'enviado'};}}};
+  vm.runInNewContext(code,context);
+  assert.equal(nodes['request-visit'].disabled,false);assert.equal(nodes['request-software'].disabled,true);
+  assert.equal(nodes['request-address'].disabled,true);
+  nodes['request-mode'].value='presencial';form.handlers.change();assert.equal(nodes['request-address'].required,true);assert.equal(nodes['request-address-wrap'].hidden,false);
+  type.value='software';form.handlers.change();assert.equal(nodes['request-visit'].disabled,true);assert.equal(nodes['request-software'].disabled,false);assert.equal(nodes['request-address'].disabled,true);
+  const event={preventDefault(){}};
+  await form.handlers.submit(event);assert.equal(calls[0].route,'/solicitudes');assert.equal(calls[0].body.consentimiento,'true');assert.equal(nodes['request-submit'].disabled,false);assert.match(nodes['request-status'].textContent,/No pudimos confirmar/);
+  fail=false;await form.handlers.submit(event);assert.equal(calls[0].body.requestId,calls[1].body.requestId);assert.equal(nodes['request-submit'].disabled,true);assert.match(nodes['request-status'].textContent,/Solicitud recibida/);
+  await form.handlers.submit(event);assert.equal(calls.length,2);
+  form.handlers.input();assert.equal(nodes['request-submit'].disabled,false);
+  await form.handlers.submit(event);assert.notEqual(calls[2].body.requestId,calls[1].body.requestId);
+  form.reportValidity=()=>false;form.handlers.input();await form.handlers.submit(event);assert.equal(calls.length,3);
+  console.log('OK: formulario de solicitudes, campos condicionales, fallo y reintento, referencia y prevención de doble envío. API simulada.');
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

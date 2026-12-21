@@ -65,7 +65,7 @@ for (const page of pages) {
     assert.equal(nodes.servicio.value,'Desarrollo web');
     assert.equal(nodes.producto.value,'inventori');
   }
-  nodes['portal-search'].value='Nube Pharma';nodes['portal-search'].handlers.input();
+  nodes['portal-search'].value='Nubefarma';nodes['portal-search'].handlers.input();
   assert.ok(nodes['search-results'].innerHTML.includes('html/filiales/nubeframa/nube-pharma.html'));
   nodes['portal-search'].value = 'AUTOMATIZACIÓN';
   nodes['portal-search'].handlers.input();
