@@ -1,0 +1,36 @@
+/* Estructura de portal: escenario visual, acceso independiente y navegación pública. */
+.access-body{background:#123477}
+.access-header{width:calc(100% - 100px);max-width:1440px;padding:15px 0;min-height:83px}
+.access-brand{padding:0 8px;border-radius:8px}.access-brand img{width:175px}
+.access-back{color:#c0d5f4;font-size:10px}.access-back .bi,.access-back:hover{color:#8fe1fc}
+.access-main{width:100%;max-width:none;margin:0;padding:0;flex:initial}
+.access-shell{grid-template-columns:minmax(0,1.6fr) minmax(400px,1fr);background:transparent;border:0;border-radius:0;box-shadow:none;min-height:620px}
+.access-story{padding:0;min-height:620px;background:linear-gradient(0deg,#09265eeb,transparent 43%),url('/assets/images/zentrix-access.svg') center 46%/cover no-repeat;display:flex;justify-content:flex-end}
+.access-story::before{display:none}.access-story::after{top:0;right:0;bottom:0;width:100px;height:auto;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#123477);z-index:0}
+.access-hero-caption{position:relative;padding:30px 50px 38px;z-index:1}
+.access-label{font-size:8px;margin:0 0 12px;color:#a0d9f7}
+.access-story h2{font-size:clamp(27px,2.65vw,42px);letter-spacing:-.04em;line-height:1.2;margin:0 0 12px;max-width:620px;text-shadow:0 2px 14px #07235955}
+.access-story h2>span{color:white}.access-story-copy{font-size:11px;color:#abc9ee;max-width:530px;margin:0}
+.access-form-panel{background:transparent;padding:32px 45px 30px 26px;justify-content:center}
+.access-form-content{background:#fff;border:1px solid #e5ebf5;border-radius:16px;padding:29px 31px 25px;max-width:390px;box-shadow:0 15px 45px #04184326;margin:auto}
+.access-entry-icon{display:grid;width:43px;height:43px;border-radius:12px;margin:0 auto 16px;background:#eef5ff;color:#2263ab;font-size:22px}
+.access-eyebrow{text-align:center;font-size:7px;margin-bottom:10px}
+.access-form-panel h1{text-align:center;font-size:23px;letter-spacing:-.04em;line-height:1.25;margin-bottom:12px}
+.access-intro{text-align:center;font-size:10px;margin:0 auto 25px;color:#8090a6;line-height:1.85;max-width:none}
+.access-form>label{font-size:10px}.access-input-wrap{margin-bottom:18px}.access-input-wrap input{min-height:44px;font-size:11px}
+.access-form .access-submit{justify-content:center;gap:18px;min-height:43px;border-radius:8px;margin-top:5px}
+.access-private-note{justify-content:center;margin-top:21px;padding-top:17px}.access-private-note p{font-size:8px;line-height:1.8}
+.access-panel-footer{max-width:390px;width:100%;padding-top:0;margin:18px auto 0;color:#88a5d1;font-size:7px}.access-panel-footer>span:first-child{font-size:6px}
+.access-shortcuts{background:#fff;border-bottom:1px solid #e7ecf5}
+.access-shortcuts-inner{max-width:1360px;margin:auto;padding:34px 35px 31px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.access-shortcuts a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:5px 20px;text-decoration:none;border-radius:10px;transition:background .2s;color:#71829a}
+.access-shortcuts a:hover{background:#f6faff}
+.access-shortcuts a>i{font-size:25px;color:#1c7fc7;line-height:1.2}
+.access-shortcuts a>span{font-size:9px;line-height:1.7}
+.access-shortcuts strong{font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;border-radius:20px;background:#e9f7fc;color:#1672a6;line-height:1.5}
+.access-shortcuts strong>i{font-size:11px}
+.access-footer{max-width:none;width:100%;padding:19px 50px;background:#f6f8fc;color:#8b9db5;font-size:8px;margin:0}
+@media(min-width:1700px){.access-shell{min-height:720px}.access-story{min-height:720px}.access-form-content{max-width:420px;padding:36px}.access-form-panel h1{font-size:25px}.access-hero-caption{padding-left:max(50px,calc((100vw - 1550px)/2))}}
+@media(max-width:1100px){.access-header{width:calc(100% - 56px)}.access-shell{grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr);min-height:600px}.access-story{min-height:600px}.access-form-panel{padding:25px 28px 25px 8px}.access-form-content{padding:27px 25px}.access-hero-caption{padding:25px 28px 35px}.access-story h2{font-size:31px}.access-shortcuts-inner{padding-inline:20px;gap:10px}.access-shortcuts a{padding-inline:10px}}
+@media(max-width:767.98px){.access-header{width:calc(100% - 36px);padding:10px 0;min-height:75px}.access-brand img{width:150px}.access-back{font-size:8px}.access-main{width:100%;padding:0}.access-shell{grid-template-columns:1fr;min-height:0}.access-story{min-height:280px;background-position:center 46%;background-size:cover}.access-story::after{display:none}.access-hero-caption{padding:27px 25px}.access-label{font-size:6px;margin-bottom:10px}.access-story h2{font-size:28px;margin-bottom:9px}.access-story h2 br{display:initial}.access-story h2>span{display:inline}.access-story-copy{font-size:9px;max-width:300px}.access-form-panel{padding:22px 20px 28px}.access-form-content{max-width:440px;padding:26px}.access-form-panel h1{font-size:24px}.access-entry-icon{display:grid}.access-intro{font-size:10px}.access-panel-footer{max-width:440px;margin:17px auto 0}.access-shortcuts-inner{grid-template-columns:1fr 1fr;gap:25px 12px;padding:27px 16px}.access-shortcuts a{gap:10px;padding:7px 3px}.access-shortcuts a>span{font-size:8px}.access-shortcuts strong{font-size:8px;padding:7px 11px;gap:7px}.access-shortcuts a>i{font-size:24px}.access-footer{padding:18px 22px;gap:5px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.access-shortcuts a{transition:none}}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a1f44">
+  <title>Acceso al equipo | Zentrix Technologies</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/admin/assets/panel.css?v=1">
+  <link rel="stylesheet" href="/admin/assets/login.css?v=1">
+  <link rel="stylesheet" href="/admin/assets/login-portal.css?v=1">
+  <script src="/js/apps-script-config.js" defer></script>
+  <script src="/js/apps-script-api.js" defer></script>
+  <script src="/admin/assets/panel.js?v=3" defer></script>
+  <script src="/admin/assets/login.js?v=1" defer></script>
+</head>
+<body class="admin-auth-body access-body" data-admin-page="login">
+  <a class="admin-skip" href="#access-form">Saltar al inicio de sesión</a>
+  <header class="access-header">
+    <a class="access-brand" href="/" aria-label="Zentrix Technologies, inicio"><img src="/assets/images/logo-zentrix.png" width="210" height="70" alt="Zentrix Technologies"></a>
+    <a class="access-back" href="/"><i class="bi bi-arrow-up-right" aria-hidden="true"></i><span>Visitar nuestro sitio</span></a>
+  </header>
+  <main class="access-main">
+    <div class="access-shell">
+      <section class="access-story" aria-labelledby="access-story-title">
+        <div class="access-hero-caption"><span class="access-label"><span aria-hidden="true"></span>TECNOLOGÍA QUE CONECTA</span>
+        <h2 id="access-story-title">El futuro se construye<br><span>con las personas.</span></h2>
+        <p class="access-story-copy">Conectamos ideas, talento y oportunidades para llegar más lejos.</p></div>
+      </section>
+      <section class="access-form-panel" id="access-form" aria-labelledby="access-title">
+        <div class="access-form-content">
+          <span class="access-entry-icon"><i class="bi bi-person-workspace" aria-hidden="true"></i></span>
+          <span class="access-eyebrow">PORTAL DEL EQUIPO</span>
+          <h1 id="access-title">Bienvenido a Zentrix</h1>
+          <p class="access-intro">Tus oportunidades, tu equipo y cada proceso.<br>Todo conectado en un mismo lugar.</p>
+          <form id="auth-form" class="access-form" method="post">
+            <label for="access-username">Usuario</label>
+            <div class="access-input-wrap"><i class="bi bi-person" aria-hidden="true"></i><input id="access-username" name="username" type="text" required minlength="3" maxlength="80" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu nombre de usuario"></div>
+            <label for="access-password">Contraseña</label>
+            <div class="access-input-wrap"><i class="bi bi-lock" aria-hidden="true"></i><input id="access-password" name="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña"><button class="access-password-toggle" type="button" id="toggle-password" aria-label="Mostrar contraseña" aria-controls="access-password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
+            <p id="auth-status" class="form-status" role="status" aria-live="polite"></p>
+            <button class="btn access-submit" type="submit"><span>Ingresar</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </form>
+          <div class="access-private-note"><i class="bi bi-shield-lock" aria-hidden="true"></i><p>Acceso exclusivo para el equipo de Zentrix.<br>Utiliza las credenciales que te fueron asignadas.</p></div>
+        </div>
+        <div class="access-panel-footer"><span>ZENTRIX TECHNOLOGIES</span><span>Talento que construye futuro.</span></div>
+      </section>
+    </div>
+  </main>
+  <nav class="access-shortcuts" aria-label="Explora Zentrix"><div class="access-shortcuts-inner">
+    <a href="/html/servicios/index.html"><i class="bi bi-code-square" aria-hidden="true"></i><span>Software que mueve tu empresa</span><strong>Explorar servicios <i class="bi bi-arrow-right" aria-hidden="true"></i></strong></a>
+    <a href="/html/trabaja-con-nosotros/index.html#oportunidades"><i class="bi bi-briefcase" aria-hidden="true"></i><span>Tu próximo reto empieza aquí</span><strong>Ver oportunidades <i class="bi bi-arrow-right" aria-hidden="true"></i></strong></a>
+    <a href="/html/nosotros/index.html"><i class="bi bi-people" aria-hidden="true"></i><span>Conoce a quienes lo hacemos posible</span><strong>Somos Zentrix <i class="bi bi-arrow-right" aria-hidden="true"></i></strong></a>
+    <a href="/html/contacto/index.html"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Conversemos sobre tu siguiente idea</span><strong>Hablemos <i class="bi bi-arrow-right" aria-hidden="true"></i></strong></a>
+  </div></nav>
+  <footer class="access-footer"><span>Zentrix Technologies <span aria-hidden="true">·</span> Empresa matriz: Ifobe</span><span>Conectamos tecnología, talento y oportunidades.</span></footer>
+</body>
+</html>
