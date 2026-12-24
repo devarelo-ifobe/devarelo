@@ -47,12 +47,12 @@
     controls.forEach(control => { control.disabled = true; });
     status.textContent = 'Enviando tu solicitud…';
     try {
-      const result = await window.zentrixAPI('/solicitudes', {method:'POST', body:data});
+      const result = await window.DevareloAPI('/solicitudes', {method:'POST', body:data});
       if (!result?.accepted || !result.reference) throw Error('No se pudo confirmar el registro.');
       accepted = true;
-      status.textContent = `Solicitud recibida. Referencia: ${result.reference}. ` + (result.confirmationStatus === 'enviado' ? 'Enviamos la confirmación a tu correo.' : 'La confirmación por correo está pendiente de envío.') + ' Nuestro equipo te contactará; la visita y el alcance del proyecto quedan por confirmar.';
+      status.textContent = `Solicitud recibida. Consecutivo: ${result.reference}. ` + (result.confirmationStatus === 'enviado' ? 'Enviamos la confirmación a tu correo.' : 'La confirmación por correo está pendiente de envío.') + ' Nuestro equipo te contactará; la visita y el alcance del proyecto quedan por confirmar.';
     } catch (error) {
-      status.textContent = `No pudimos confirmar el envío. ${error.message || 'Intenta nuevamente.'} Puedes reintentar o escribir a institutoifobe@gmail.com. Si ya se registró, el reintento conservará la misma referencia.`;
+      status.textContent = `No pudimos confirmar el envío. ${error.message || 'Intenta nuevamente.'} Puedes reintentar o escribir a devarelo@hotmail.com. Si ya se registró, el reintento conservará la misma referencia.`;
     } finally {
       controls.forEach(control => { control.disabled = false; });
       button.disabled = accepted;

@@ -5,7 +5,7 @@
  const format=value=>value?new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Bogota'}).format(new Date(value)):'—';
  const badge=state=>`<span class="admin-badge ${['resuelta','cerrada'].includes(state)?'green':['en_revision','pendiente_cliente'].includes(state)?'amber':state==='cancelada'?'red':'blue'}">${e(labels[state]||state)}</span>`;
  const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- window.initZentrixRequests=async({api,notice})=>{
+ window.initDevareloRequests=async({api,notice})=>{
   const $=id=>document.getElementById(id);
   let rows=[],currentId='',loading=false;
   function render(){
@@ -32,7 +32,7 @@
    try{
     const row=await api('/admin/solicitudes/'+encodeURIComponent(id));
     $('request-detail-title').textContent=row.reference;
-    $('request-detail').innerHTML=window.renderZentrixRequest(row,root);
+    $('request-detail').innerHTML=window.renderDevareloRequest(row,root);
     $('request-reload').addEventListener('click',()=>open(currentId));
     const form=$('request-management-form');let pending=null,saving=false;
     $('request-recover-mail')?.addEventListener('click',async event=>{
@@ -44,7 +44,7 @@
      try{
       const result=await api('/admin/solicitudes/'+encodeURIComponent(id)+'/recuperar-correos',{method:'POST',body:{eventId:change.id}});
       const jobs=result.notifications||[];
-      const summary=jobs.map(job=>({solicitud_seguimiento:'Cliente',solicitud_profesional:'Profesional',solicitud_equipo:'Zentrix'}[job.kind]||'Destinatario')+' ('+job.recipient+'): '+({enviado:'Google aceptó el envío',fallido:'fallido',pendiente:'pendiente'}[job.status]||job.status)+(job.error?' - '+job.error:'')).join('. ');
+      const summary=jobs.map(job=>({solicitud_seguimiento:'Cliente',solicitud_profesional:'Profesional',solicitud_equipo:'Devarelo'}[job.kind]||'Destinatario')+' ('+job.recipient+'): '+({enviado:'Google aceptó el envío',fallido:'fallido',pendiente:'pendiente'}[job.status]||job.status)+(job.error?' - '+job.error:'')).join('. ');
       $('requests-status').textContent=summary;
       notice(summary,jobs.some(job=>job.status!=='enviado'));
       await open(id);
@@ -65,7 +65,7 @@
       saved=true;
       pending=null;row.version=result.version;
       const deliveries=result.notifications||[];
-      const descriptions=deliveries.map(job=>({solicitud_seguimiento:'Cliente',solicitud_profesional:'Profesional',solicitud_equipo:'Zentrix'}[job.kind]||'Destinatario')+' ('+job.recipient+'): '+({enviado:'Google aceptó el envío; la entrega en bandeja no está confirmada',pendiente:'pendiente de envío',fallido:'envío fallido'}[job.status]||job.status)+(job.error?' — '+job.error:''));
+      const descriptions=deliveries.map(job=>({solicitud_seguimiento:'Cliente',solicitud_profesional:'Profesional',solicitud_equipo:'Devarelo'}[job.kind]||'Destinatario')+' ('+job.recipient+'): '+({enviado:'Google aceptó el envío; la entrega en bandeja no está confirmada',pendiente:'pendiente de envío',fallido:'envío fallido'}[job.status]||job.status)+(job.error?' — '+job.error:''));
       const resultText=!result.notified?'Nota interna guardada. No se generaron correos.':descriptions.length?'Cambios guardados. '+descriptions.join('. '):'Cambios guardados. Revisa la pestaña Correos para confirmar los envíos.';
       $('request-save-status').textContent=resultText;
       $('requests-status').textContent=resultText;

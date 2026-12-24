@@ -2,9 +2,9 @@
 
 ## Dirección aprobada
 
-Conservar la portada aprobada, Bootstrap, Bootstrap Icons, Montserrat y la paleta de Zentrix. Las páginas comparten navegación, pie, buscador y ayuda. Cada servicio y cada producto tiene un HTML independiente.
+Conservar la portada aprobada, Bootstrap, Bootstrap Icons, Montserrat y la paleta de Devarelo. Las páginas comparten navegación, pie, buscador y ayuda. Cada servicio y cada producto tiene un HTML independiente.
 
-Ifobe es la empresa matriz indicada por el propietario. Zentrix Technologies es la marca de software. Los cuatro sistemas se presentan dentro del portafolio y su incorporación como filiales se anuncia como futura, sin atribuirles una constitución societaria actual.
+Ifobe es la empresa matriz indicada por el propietario. Devarelo es la marca de software. Los cuatro sistemas se presentan dentro del portafolio y su incorporación como filiales se anuncia como futura, sin atribuirles una constitución societaria actual.
 
 ## Páginas de servicios
 
@@ -29,7 +29,7 @@ El alcance descrito es una propuesta comercial. No se publican precios, plazos, 
 
 Se conservan las rutas iniciales `nubeframa` e `inventori` para no romper enlaces; sus nombres visibles son Nubefarma e Inventory. Las tarjetas se filtran por área de solución, a partir de la descripción más reciente, en lugar de clasificar las farmacias como sector público.
 
-La página `html/filiales/filiales.html` incluye la estructura Ifobe → Zentrix → portafolio, filtros, tarjetas y acceso a cada ficha. Cada ficha presenta descripción, público, contexto, funciones confirmadas, enfoque y consulta contextual. No incluye enlaces externos a los sistemas, por instrucción del propietario.
+La página `html/filiales/filiales.html` incluye la estructura Ifobe → Devarelo → portafolio, filtros, tarjetas y acceso a cada ficha. Cada ficha presenta descripción, público, contexto, funciones confirmadas, enfoque y consulta contextual. No incluye enlaces externos a los sistemas, por instrucción del propietario.
 
 Los nombres sustituyen temporalmente al logo; no se crean logotipos provisionales ni capturas ficticias.
 

@@ -1,6 +1,6 @@
 > Integraci?n actual: Google Sheets + Apps Script. Consulta [APPS-SCRIPT.md](APPS-SCRIPT.md). Las instrucciones de Node/SQLite de este documento corresponden a la implementaci?n anterior.
 
-# Panel privado de Zentrix
+# Panel privado de Devarelo
 
 ## Arranque y primer acceso
 
@@ -8,9 +8,9 @@ Requiere Node.js 24 y las dependencias de `package.json`. Ejecutar `npm install`
 
 El portal está en http://127.0.0.1:5173 y el panel en http://127.0.0.1:5173/admin/login.html. El panel y el cargue de hojas de vida requieren este servidor; una vista previa de HTML estático no ejecuta estas funciones.
 
-En Windows se crea el almacenamiento privado fuera del proyecto, en `%LOCALAPPDATA%\Zentrix\Talento`. Abrir su archivo `primer-acceso.html` y pulsar el enlace para elegir usuario y contraseña. Es una activación de un solo uso, no una contraseña predeterminada. Después se usa el formulario normal de inicio de sesión.
+En Windows se crea el almacenamiento privado fuera del proyecto, en `%LOCALAPPDATA%\Devarelo\Talento`. Abrir su archivo `primer-acceso.html` y pulsar el enlace para elegir usuario y contraseña. Es una activación de un solo uso, no una contraseña predeterminada. Después se usa el formulario normal de inicio de sesión.
 
-El directorio puede cambiarse con `ZENTRIX_PRIVATE_DIR`. No apuntarlo a una carpeta publicada por un servidor estático. En otros sistemas se utiliza `~/.local/share/zentrix-talento`.
+El directorio puede cambiarse con `Devarelo_PRIVATE_DIR`. No apuntarlo a una carpeta publicada por un servidor estático. En otros sistemas se utiliza `~/.local/share/Devarelo-talento`.
 
 ## Módulos y páginas
 

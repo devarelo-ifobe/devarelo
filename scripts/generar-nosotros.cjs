@@ -6,4 +6,4 @@ const body = fs.readFileSync('scripts/plantillas/nosotros.html','utf8').replace(
   return escapeHTML(legal[key]);
 });
 module.exports = {body};
-if (require.main === module) renderPage({file:'html/nosotros/nosotros.html', id:'nosotros', title:'Quiénes somos', description:'Conoce Zentrix Technologies, la propuesta tecnológica de IFOBE en Caucasia, Antioquia: identidad, servicios, forma de trabajo y canales de atención.', body});
+if (require.main === module) renderPage({file:'html/nosotros/nosotros.html', id:'nosotros', title:'Quiénes somos', description:'Conoce Devarelo, la propuesta tecnológica de IFOBE en Caucasia, Antioquia: identidad, servicios, forma de trabajo y canales de atención.', body});

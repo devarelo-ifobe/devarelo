@@ -1,7 +1,7 @@
 (() => {
- const key='zentrix.apps.session';
- window.zentrixAPI=async(route,{method='GET',body}={})=>{
-  const url=window.ZENTRIX_APPS_SCRIPT_URL;
+ const key='Devarelo.apps.session';
+ window.DevareloAPI=async(route,{method='GET',body}={})=>{
+  const url=window.Devarelo_APPS_SCRIPT_URL;
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url||''))throw Error('Falta conectar Google Sheets: configura la URL de Apps Script en js/apps-script-config.js.');
   let data=body||{};
   if(body instanceof FormData){

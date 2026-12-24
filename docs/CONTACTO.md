@@ -5,14 +5,14 @@ La fuente de datos públicos es `data/contacto.json`. Después de modificarla, e
 ## Canales proporcionados
 
 - WhatsApp y teléfono: +57 312 794 7484.
-- Facebook: zentrix.
-- Instagram: zentrix.
-- TikTok: zentrix.
-- YouTube: zentrix.
+- Facebook: Devarelo.
+- Instagram: Devarelo.
+- TikTok: Devarelo.
+- YouTube: Devarelo.
 
 Los perfiles se enlazan con los identificadores que indicó el propietario. No se ha verificado su titularidad mediante las herramientas. La condición de WhatsApp Business verificado fue informada por el propietario; el sitio no añade una insignia propia de verificación.
 
-El propietario corrigió la escritura de la marca a ZENTRIX. El correo completo está pendiente de confirmar, incluyendo su dominio. Hasta recibir la dirección correcta, `email` permanece en `null`; el correo no se publica ni se utiliza como destinatario.
+El propietario corrigió la escritura de la marca a Devarelo. El correo completo está pendiente de confirmar, incluyendo su dominio. Hasta recibir la dirección correcta, `email` permanece en `null`; el correo no se publica ni se utiliza como destinatario.
 
 ## Funcionamiento actual
 

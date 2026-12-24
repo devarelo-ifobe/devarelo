@@ -4,7 +4,7 @@
   const dismiss = document.getElementById('privacy-notice-dismiss');
   const remember = document.getElementById('privacy-notice-remember');
   if (!banner || !dismiss || !remember) return;
-  const key = 'zentrix.privacy.notice.v1';
+  const key = 'Devarelo.privacy.notice.v1';
   const duration = 180 * 24 * 60 * 60 * 1000;
   function remembered() {
     try {

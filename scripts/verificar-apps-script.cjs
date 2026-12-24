@@ -45,7 +45,7 @@ assert.equal(request('/admin/postulaciones/'+id+'/cv',{},'GET',true).status,401)
 assert.equal(request('/admin/postulaciones/'+id+'/cv').data.name,'cv.pdf');
 assert.equal(result.data.confirmationStatus,'enviado');assert.equal(request('/postulaciones',application,'POST',true).status,409);
 assert.equal(request('/admin/correos/procesar',{},'POST').ok,true);assert.equal(sent.length,1);
-assert.ok(sent[0].body.includes(id));assert.ok(sent[0].body.includes(offer.titulo));assert.ok(sent[0].body.includes('view=estado'));assert.ok(sent[0].htmlBody.includes('cid:zentrixLogo'));assert.ok(sent[0].inlineImages.zentrixLogo);assert.ok(sent[0].htmlBody.includes('width="180"'));
+assert.ok(sent[0].body.includes(id));assert.ok(sent[0].body.includes(offer.titulo));assert.ok(sent[0].body.includes('view=estado'));assert.ok(sent[0].htmlBody.includes('Zentrix'));assert.ok(!sent[0].htmlBody.includes('cid:zentrixLogo'));
 const trackingToken=sent[0].body.match(/token=([^\s]+)/)[1];
 assert.ok(context.doGet({parameter:{view:'estado',token:trackingToken}}).html.includes('Postulación recibida'));
 assert.ok(context.doGet({parameter:{view:'estado',token:'invalid'}}).html.includes('Enlace no disponible'));
@@ -99,9 +99,9 @@ for(const payload of invalidRequests)assert.equal(request('/solicitudes',payload
 assert.equal(request('/solicitudes',serviceRequest,'GET',true).status,405);
 const sentBeforeRequest=sent.length;
 const received=request('/solicitudes',serviceRequest,'POST',true);assert.equal(received.ok,true);assert.equal(received.data.confirmationStatus,'enviado');
-assert.equal(sent.length,sentBeforeRequest+2);assert.equal(sent[sentBeforeRequest].to,'zentrixtechnology@hotmail.com');assert.equal(sent[sentBeforeRequest+1].to,serviceRequest.correo);
-assert.equal(sent[sentBeforeRequest].replyTo,serviceRequest.correo);assert.equal(sent[sentBeforeRequest+1].replyTo,'zentrixtechnology@hotmail.com');
-for(const mail of sent.slice(sentBeforeRequest,sentBeforeRequest+2)){assert.ok(mail.htmlBody.includes('cid:zentrixLogo'));assert.ok(mail.inlineImages.zentrixLogo);assert.ok(mail.htmlBody.includes(received.data.reference));assert.ok(mail.body.includes(received.data.reference));assert.ok(mail.htmlBody.includes('mailto:'));}
+assert.equal(sent.length,sentBeforeRequest+2);assert.equal(sent[sentBeforeRequest].to,'devarelo@hotmail.com');assert.equal(sent[sentBeforeRequest+1].to,serviceRequest.correo);
+assert.equal(sent[sentBeforeRequest].replyTo,serviceRequest.correo);assert.equal(sent[sentBeforeRequest+1].replyTo,'devarelo@hotmail.com');
+for(const mail of sent.slice(sentBeforeRequest,sentBeforeRequest+2)){assert.ok(mail.htmlBody.includes('Zentrix'));assert.ok(mail.htmlBody.includes(received.data.reference));assert.ok(mail.body.includes(received.data.reference));assert.ok(mail.htmlBody.includes('mailto:'));}
 assert.ok(sent[sentBeforeRequest].htmlBody.includes('Contactar al cliente'));assert.ok(sent[sentBeforeRequest+1].htmlBody.includes('Consultar mi solicitud'));
 const hostileRequest={id:'ref',nombre:'<img src=x onerror=alert(1)>',correo:'safe@example.com',telefono:'123',empresa:'<script>empresa</script>',servicio:'Prueba',mensaje:'Anterior',solicitud:{ciudad:'<script>ciudad</script>',mensaje:'<a href="javascript:alert(1)">mensaje</a>\nSegunda línea'}};
 for(const internal of [true,false]){const html=context.requestEmail_(hostileRequest,internal);assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img src=x'));assert.ok(html.includes('&lt;img'));assert.ok(html.includes('Segunda línea'));assert.ok(html.includes('&lt;a href='));}
@@ -115,7 +115,7 @@ const queued=request('/solicitudes',softwareRequest,'POST',true);assert.equal(qu
 assert.equal(context.rows_('Correos').filter(job=>job.application_id===queued.data.id&&job.status==='pendiente').length,2);
 context.MailApp.getRemainingDailyQuota=()=>50;context.processMail_();assert.equal(context.rows_('Correos').filter(job=>job.application_id===queued.data.id&&job.status==='enviado').length,2);
 new vm.Script(fs.readFileSync('js/solicitudes.js','utf8'));
-assert.match(received.data.reference,/^ZTX-\d{4}-\d{6}$/);assert.notEqual(received.data.reference,queued.data.reference);
+assert.match(received.data.reference,/^DV-\d{4}$/);assert.notEqual(received.data.reference,queued.data.reference);
 assert.equal(request('/admin/solicitudes',{},'GET',true).status,401);
 assert.equal(request('/admin/solicitudes/'+received.data.id,{},'GET',true).status,401);
 assert.equal(request('/admin/solicitudes/'+received.data.id,{status:'cerrada'},'PUT',true).status,401);
@@ -124,7 +124,7 @@ token=request('/auth/login',{username:'Admin',password:'2107'},'POST').data.toke
 const legacyId='solicitud-33333333-3333-4333-8333-333333333333';
 context.save_('Contactos',{id:legacyId,nombre:'Anterior',correo:'anterior@example.com',telefono:'123',servicio:'Software especializado',mensaje:'Solicitud recibida antes del panel.',created_at:'2026-01-01T12:00:00.000Z'});
 const managedList=request('/admin/solicitudes').data;assert.equal(managedList.length,3);
-const legacy=managedList.find(row=>row.id===legacyId);assert.match(legacy.reference,/^ZTX-2026-\d{6}$/);assert.equal(legacy.status,'recibida');
+const legacy=managedList.find(row=>row.id===legacyId);assert.match(legacy.reference,/^DV-\d{4}$/);assert.equal(legacy.status,'recibida');
 assert.equal(new Set(managedList.map(row=>row.reference)).size,managedList.length);
 let managed=request('/admin/solicitudes/'+received.data.id).data;
 assert.equal(managed.version,1);assert.equal(managed.history.length,1);assert.equal(managed.notifications.length,2);
@@ -134,8 +134,8 @@ const mailCount=sent.length;
 assert.equal(request('/admin/solicitudes/'+received.data.id,update,'PUT').ok,true);
 assert.equal(sent.length,mailCount+3);
 assert.equal(sent[mailCount].to,serviceRequest.correo);assert.equal(sent[mailCount+1].to,'ingeniera@example.com');
-assert.equal(sent[mailCount+2].to,'zentrixtechnology@hotmail.com');
-for(const mail of sent.slice(mailCount)){assert.ok(!mail.body.includes('NOTA_INTERNA_NO_ENVIAR'));assert.ok(!mail.htmlBody.includes('NOTA_INTERNA_NO_ENVIAR'));assert.ok(mail.htmlBody.includes('Ingeniera de prueba'));assert.ok(mail.htmlBody.includes(received.data.reference));assert.ok(mail.inlineImages.zentrixLogo);}
+assert.equal(sent[mailCount+2].to,'devarelo@hotmail.com');
+for(const mail of sent.slice(mailCount)){assert.ok(!mail.body.includes('NOTA_INTERNA_NO_ENVIAR'));assert.ok(!mail.htmlBody.includes('NOTA_INTERNA_NO_ENVIAR'));assert.ok(mail.htmlBody.includes('Ingeniera de prueba'));assert.ok(mail.htmlBody.includes(received.data.reference));assert.ok(mail.htmlBody.includes('Zentrix'));}
 assert.equal(request('/admin/solicitudes/'+received.data.id,update,'PUT').data.repeated,true);assert.equal(sent.length,mailCount+3);
 assert.equal(request('/admin/solicitudes/'+received.data.id,{...update,mutationId:'55555555-5555-4555-8555-555555555555'},'PUT').status,409);
 managed=request('/admin/solicitudes/'+received.data.id).data;assert.equal(managed.version,2);assert.equal(managed.history[1].internalNote,'NOTA_INTERNA_NO_ENVIAR');assert.equal(managed.history[1].actor,'Admin');

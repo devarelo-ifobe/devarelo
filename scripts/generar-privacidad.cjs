@@ -6,4 +6,4 @@ const body = fs.readFileSync('scripts/plantillas/privacidad.html', 'utf8')
     if (!Object.hasOwn(legal, key)) throw Error(`Dato legal ausente: ${key}`);
     return escapeHTML(legal[key]);
   });
-renderPage({file: 'html/privacidad/privacidad.html', id: 'privacidad', title: 'Política de privacidad', description: 'Política de privacidad y tratamiento de datos personales de IFOBE para el portal Zentrix Technologies.', body});
+renderPage({file: 'html/privacidad/privacidad.html', id: 'privacidad', title: 'Política de privacidad', description: 'Política de privacidad y tratamiento de datos personales de IFOBE para el portal Devarelo.', body});

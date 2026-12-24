@@ -5,7 +5,7 @@
 .access-back{color:#c0d5f4;font-size:10px}.access-back .bi,.access-back:hover{color:#8fe1fc}
 .access-main{width:100%;max-width:none;margin:0;padding:0;flex:initial}
 .access-shell{grid-template-columns:minmax(0,1.6fr) minmax(400px,1fr);background:transparent;border:0;border-radius:0;box-shadow:none;min-height:620px}
-.access-story{padding:0;min-height:620px;background:linear-gradient(0deg,#09265eeb,transparent 43%),url('../../assets/images/zentrix-access.svg') center 46%/cover no-repeat;display:flex;justify-content:flex-end}
+.access-story{padding:0;min-height:620px;background:linear-gradient(0deg,#09265eeb,transparent 43%),url('../../assets/images/Devarelo-access.svg') center 46%/cover no-repeat;display:flex;justify-content:flex-end}
 .access-story::before{display:none}.access-story::after{top:0;right:0;bottom:0;width:100px;height:auto;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#123477);z-index:0}
 .access-hero-caption{position:relative;padding:30px 50px 38px;z-index:1}
 .access-label{font-size:8px;margin:0 0 12px;color:#a0d9f7}
@@ -34,3 +34,16 @@
 @media(max-width:1100px){.access-header{width:calc(100% - 56px)}.access-shell{grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr);min-height:600px}.access-story{min-height:600px}.access-form-panel{padding:25px 28px 25px 8px}.access-form-content{padding:27px 25px}.access-hero-caption{padding:25px 28px 35px}.access-story h2{font-size:31px}.access-shortcuts-inner{padding-inline:20px;gap:10px}.access-shortcuts a{padding-inline:10px}}
 @media(max-width:767.98px){.access-header{width:calc(100% - 36px);padding:10px 0;min-height:75px}.access-brand img{width:150px}.access-back{font-size:8px}.access-main{width:100%;padding:0}.access-shell{grid-template-columns:1fr;min-height:0}.access-story{min-height:280px;background-position:center 46%;background-size:cover}.access-story::after{display:none}.access-hero-caption{padding:27px 25px}.access-label{font-size:6px;margin-bottom:10px}.access-story h2{font-size:28px;margin-bottom:9px}.access-story h2 br{display:initial}.access-story h2>span{display:inline}.access-story-copy{font-size:9px;max-width:300px}.access-form-panel{padding:22px 20px 28px}.access-form-content{max-width:440px;padding:26px}.access-form-panel h1{font-size:24px}.access-entry-icon{display:grid}.access-intro{font-size:10px}.access-panel-footer{max-width:440px;margin:17px auto 0}.access-shortcuts-inner{grid-template-columns:1fr 1fr;gap:25px 12px;padding:27px 16px}.access-shortcuts a{gap:10px;padding:7px 3px}.access-shortcuts a>span{font-size:8px}.access-shortcuts strong{font-size:8px;padding:7px 11px;gap:7px}.access-shortcuts a>i{font-size:24px}.access-footer{padding:18px 22px;gap:5px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.access-shortcuts a{transition:none}}
+
+/* Logo oficial de Devarelo: proporciones originales. */
+img[src*="logo-devarelo.png"]{width:auto;height:70px;max-width:100%;object-fit:contain}
+
+/* Identidad horizontal: s?mbolo, separador y nombre. */
+.devarelo-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;max-width:100%;line-height:1;flex-shrink:0}
+.devarelo-brand img[src*="logo-devarelo.png"]{display:block;width:66px;height:61px;max-width:none;object-fit:contain;flex-shrink:0;mix-blend-mode:multiply}
+.devarelo-wordmark{display:flex;flex-direction:column;justify-content:center;gap:7px;border-left:1px solid #123169;padding:3px 0 3px 12px;line-height:1;text-align:center}
+.devarelo-name{display:block;font-family:Arial,Helvetica,sans-serif;font-size:29px;font-weight:900;letter-spacing:-1px;line-height:1;color:#05245e}
+.devarelo-tagline{display:flex;align-items:center;gap:7px;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;line-height:1;color:#626262}
+.devarelo-tagline::before,.devarelo-tagline::after{content:"";height:3px;flex:1;min-width:10px;background:#00b8ed;border-radius:1px}
+.admin-brand.devarelo-brand{justify-content:center;gap:8px}.admin-brand .devarelo-name{font-size:23px}.admin-brand .devarelo-tagline{font-size:8px;letter-spacing:2px}.admin-brand.devarelo-brand img[src*="logo-devarelo.png"]{width:50px;height:46px}
+@media(max-width:575.98px){.devarelo-brand{gap:8px}.devarelo-brand img[src*="logo-devarelo.png"]{width:53px;height:49px}.devarelo-wordmark{padding-left:9px;gap:6px}.devarelo-name{font-size:25px}.devarelo-tagline{font-size:8px;letter-spacing:2.6px}}

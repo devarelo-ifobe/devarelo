@@ -1,5 +1,5 @@
 /* Ficha del postulante. Mantiene los IDs que utiliza panel.js para las acciones. */
-window.renderZentrixApplicant = row => {
+window.renderDevareloApplicant = row => {
  const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const icon=name=>`<i class="bi bi-${name}" aria-hidden="true"></i>`;
  const states={nueva:'Recibida',en_revision:'En revisión',preseleccionada:'Preseleccionada',seleccionada:'Seleccionada',no_seleccionada:'No seleccionada',retirada:'Retirada'};

@@ -6,13 +6,13 @@
  let submitting=false,offerUnavailable=false;
  const context=document.getElementById('career-offer-context');
  const fields=form.querySelector('.row');if(fields?.nodeType===1)form.insertBefore(context,fields);
- window.addEventListener('zentrix:offer',event=>{
+ window.addEventListener('Devarelo:offer',event=>{
   if(submitting)return;selectedOffer=event.detail;offerUnavailable=false;area.value=selectedOffer.area;area.disabled=true;
   context.textContent='Te estás postulando únicamente a: '+selectedOffer.titulo;context.hidden=false;
   const heading=form.querySelector('h3');if(heading)heading.textContent='Postúlate a esta vacante';
  });
- window.addEventListener('zentrix:offer-unavailable',()=>{offerUnavailable=true;selectedOffer=undefined;context.textContent='Esta vacante ya no está disponible. Selecciona otra convocatoria.';context.hidden=false;});
- window.addEventListener('zentrix:offers-error',()=>{if(requested)offerUnavailable=true;});
+ window.addEventListener('Devarelo:offer-unavailable',()=>{offerUnavailable=true;selectedOffer=undefined;context.textContent='Esta vacante ya no está disponible. Selecciona otra convocatoria.';context.hidden=false;});
+ window.addEventListener('Devarelo:offers-error',()=>{if(requested)offerUnavailable=true;});
  if(selectedOffer){area.value=selectedOffer.area;area.disabled=true;context.textContent=`Te estás postulando únicamente a: ${selectedOffer.titulo}`;context.hidden=false;}
  function selectArea(value){area.value=selectedOffer?selectedOffer.area:value;}
  document.querySelectorAll('[data-career-area]').forEach(link=>link.addEventListener('click',()=>selectArea(link.dataset.careerArea)));
@@ -28,7 +28,7 @@
   const button=form.querySelector('button[type=submit]');submitting=true;button.disabled=true;status.textContent='Registrando tu postulación y hoja de vida…';
   try{
    const data=new FormData(form);if(selectedOffer){data.set('oferta',selectedOffer.id);data.set('area',selectedOffer.area);}
-   const result=await window.zentrixAPI('/postulaciones',{method:'POST',body:data});if(!result.accepted)throw Error(result.error||'No pudimos registrar tu postulación.');
+   const result=await window.DevareloAPI('/postulaciones',{method:'POST',body:data});if(!result.accepted)throw Error(result.error||'No pudimos registrar tu postulación.');
    status.textContent=`Postulación recibida${selectedOffer?' para '+selectedOffer.titulo:''}. Referencia: ${result.reference}. ${result.confirmationStatus==='enviado'?'Enviamos un correo confirmando la recepción de tus datos.':'El correo de recibido está pendiente de envío; tu postulación ya quedó registrada.'}`;
    status.classList.add('career-submit-success');form.reset();document.getElementById('career-file-status').textContent='';if(selectedOffer)area.value=selectedOffer.area;
   }catch(error){status.textContent=error instanceof TypeError?'No pudimos conectar con el portal. Intenta nuevamente o contáctanos por WhatsApp.':error.message;status.classList.remove('career-submit-success');}

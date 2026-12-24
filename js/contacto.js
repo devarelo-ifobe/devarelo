@@ -13,7 +13,7 @@
     const product = (window.portalProjects || []).find(p => p.slug === data.get('producto'));
     const fields = Object.fromEntries(['nombre','correo','empresa','telefono','servicio','mensaje'].map(key => [key,String(data.get(key) || '').trim()]));
     fields.producto = product?.nombre || 'Desarrollo personalizado / por definir';
-    const summary = `Hola, me gustaría recibir información de Zentrix Technologies.\n\nNombre: ${fields.nombre}\nCorreo: ${fields.correo}\nEmpresa: ${fields.empresa || 'Sin especificar'}\nTeléfono: ${fields.telefono || 'Sin especificar'}\nServicio: ${fields.servicio}\nSolución: ${fields.producto}\n\n${fields.mensaje}`;
+    const summary = `Hola, me gustaría recibir información de Devarelo.\n\nNombre: ${fields.nombre}\nCorreo: ${fields.correo}\nEmpresa: ${fields.empresa || 'Sin especificar'}\nTeléfono: ${fields.telefono || 'Sin especificar'}\nServicio: ${fields.servicio}\nSolución: ${fields.producto}\n\n${fields.mensaje}`;
     const channel = event.submitter?.value || (config.modoFormulario === 'automatico' ? 'automatico' : 'whatsapp');
     followup.hidden = true;
     if (channel === 'automatico') {
@@ -21,7 +21,7 @@
       if (submitButton) submitButton.disabled = true;
       status.textContent = 'Enviando tu consulta…';
       try {
-        const result = await window.zentrixAPI('/contacto',{method:'POST',body:fields});
+        const result = await window.DevareloAPI('/contacto',{method:'POST',body:fields});
         if (!result.accepted) throw new Error('No se pudo completar el envío.');
         status.textContent = result.confirmationSent ? `Recibimos tu consulta. Enviamos una confirmación a ${fields.correo}.` : 'Recibimos tu consulta. No fue posible enviar la confirmación al correo indicado; puedes escribirnos por WhatsApp para consultar.';
       } catch {
