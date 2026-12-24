@@ -24,7 +24,7 @@ function createMailer(store,{transport:injectedTransport}={}){
     db.prepare("UPDATE mail_jobs SET status='enviando',attempts=attempts+1 WHERE id=?").run(job.id);
     try{
      const c=configuration();
-     const result=await smtp.sendMail({from:{name:'Zentrix Technologies',address:c.from||'pruebas@example.com'},to:job.recipient,subject:job.subject,text:job.body,messageId:`<${job.id}@zentrix-notificaciones.local>`});
+     const result=await smtp.sendMail({from:{name:'Devarelo',address:c.from||'pruebas@example.com'},to:job.recipient,subject:job.subject,text:job.body,messageId:`<${job.id}@Devarelo-notificaciones.local>`});
      if(result.rejected?.length||!result.accepted?.length)throw Error('El servidor de correo no aceptó al destinatario.');
      db.prepare("UPDATE mail_jobs SET status='enviado',sent_at=?,error='' WHERE id=?").run(new Date().toISOString(),job.id);
     }catch(error){

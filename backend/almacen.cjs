@@ -6,7 +6,7 @@ const session=require('express-session');
 function createStore(directory){
  fs.mkdirSync(directory,{recursive:true});
  fs.mkdirSync(path.join(directory,'hojas-de-vida'),{recursive:true});
- const db=new DatabaseSync(path.join(directory,'zentrix.sqlite'));
+ const db=new DatabaseSync(path.join(directory,'Devarelo.sqlite'));
  db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
  CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT UNIQUE COLLATE NOCASE NOT NULL,password_hash TEXT NOT NULL,created_at TEXT NOT NULL);

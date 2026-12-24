@@ -20,8 +20,8 @@ const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const equal=(a,b)=>{const left=Buffer.from(String(a)),right=Buffer.from(String(b));return left.length===right.length&&crypto.timingSafeEqual(left,right);};
 function createApplication(options={}){
  const root=options.root||path.resolve(__dirname,'..');
- const defaultPrivate=process.platform==='win32'?path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'AppData','Local'),'Zentrix','Talento'):path.join(os.homedir(),'.local','share','zentrix-talento');
- const privateDirectory=options.privateDirectory||process.env.ZENTRIX_PRIVATE_DIR||defaultPrivate;
+ const defaultPrivate=process.platform==='win32'?path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'AppData','Local'),'Devarelo','Talento'):path.join(os.homedir(),'.local','share','Devarelo-talento');
+ const privateDirectory=options.privateDirectory||process.env.Devarelo_PRIVATE_DIR||defaultPrivate;
  const store=createStore(privateDirectory);
  const {db,setting,setSetting,audit}=store;
  const mailer=createMailer(store,{transport:options.mailTransport});
@@ -37,7 +37,7 @@ function createApplication(options={}){
  if(!hasAdmin()){
   const token=fs.readFileSync(store.tokenFile,'utf8');
   const url=new URL('/admin/activar.html',publicURL());url.searchParams.set('token',token);
-  fs.writeFileSync(path.join(privateDirectory,'primer-acceso.html'),`<!doctype html><html lang="es"><meta charset="utf-8"><title>Activar panel Zentrix</title><body style="font:18px system-ui;padding:50px;background:#f4f7fc;color:#0a1f44"><h1>Tu panel privado de Zentrix</h1><p>Este acceso es personal y sirve para crear el primer administrador.</p><p><a href="${url.href}">Crear mi usuario y contraseña</a></p><p>El enlace deja de funcionar cuando se crea la cuenta.</p></body></html>`,{mode:0o600});
+  fs.writeFileSync(path.join(privateDirectory,'primer-acceso.html'),`<!doctype html><html lang="es"><meta charset="utf-8"><title>Activar panel Devarelo</title><body style="font:18px system-ui;padding:50px;background:#f4f7fc;color:#0a1f44"><h1>Tu panel privado de Devarelo</h1><p>Este acceso es personal y sirve para crear el primer administrador.</p><p><a href="${url.href}">Crear mi usuario y contraseña</a></p><p>El enlace deja de funcionar cuando se crea la cuenta.</p></body></html>`,{mode:0o600});
  }
  function syncOffers(){
   if(options.publishOffers)return options.publishOffers(db.prepare('SELECT payload FROM offers').all().map(row=>JSON.parse(row.payload)));
@@ -53,8 +53,8 @@ function createApplication(options={}){
  app.disable('x-powered-by');
  app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'",'data:'],fontSrc:["'self'",'data:'],connectSrc:["'self'"],objectSrc:["'none'"],baseUri:["'self'"],formAction:["'self'"],upgradeInsecureRequests:null}},crossOriginEmbedderPolicy:false}));
  app.use(express.json({limit:'64kb'}));
- app.use('/api',session({name:'zentrix.sid',secret:store.sessionSecret,resave:false,saveUninitialized:false,rolling:true,store:store.sessionStore,cookie:{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',maxAge:8*3600000}}));
- app.use('/admin',session({name:'zentrix.sid',secret:store.sessionSecret,resave:false,saveUninitialized:false,rolling:true,store:store.sessionStore,cookie:{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',maxAge:8*3600000}}));
+ app.use('/api',session({name:'Devarelo.sid',secret:store.sessionSecret,resave:false,saveUninitialized:false,rolling:true,store:store.sessionStore,cookie:{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',maxAge:8*3600000}}));
+ app.use('/admin',session({name:'Devarelo.sid',secret:store.sessionSecret,resave:false,saveUninitialized:false,rolling:true,store:store.sessionStore,cookie:{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',maxAge:8*3600000}}));
  app.use((req,res,next)=>{res.setHeader('Cache-Control','no-store');next();});
  const originGuard=(req,res,next)=>{
   if(['GET','HEAD','OPTIONS'].includes(req.method))return next();
@@ -101,7 +101,7 @@ function createApplication(options={}){
   if(!user||password.length>128||!await bcrypt.compare(password,user.password_hash))return res.status(401).json({error:'Usuario o contraseña incorrectos.'});
   await regenerate(req);req.session.userId=user.id;req.session.csrf=crypto.randomBytes(32).toString('base64url');audit(user.id,'inicio_sesion',user.id);res.json({ok:true,csrf:req.session.csrf});
  });
- app.post('/api/auth/logout',requireUser,csrf,(req,res)=>req.session.destroy(()=>{res.clearCookie('zentrix.sid',{path:'/'});res.json({ok:true});}));
+ app.post('/api/auth/logout',requireUser,csrf,(req,res)=>req.session.destroy(()=>{res.clearCookie('Devarelo.sid',{path:'/'});res.json({ok:true});}));
  app.post('/api/auth/password',requireUser,csrf,async(req,res)=>{
   const user=db.prepare('SELECT * FROM users WHERE id=?').get(req.session.userId),password=req.body.password;
   if(!await bcrypt.compare(String(req.body.currentPassword||''),user.password_hash))return res.status(400).json({error:'La contraseña actual no es correcta.'});
@@ -149,7 +149,7 @@ function createApplication(options={}){
   const token=crypto.randomBytes(32).toString('base64url');
   const link=new URL('/html/trabaja-con-nosotros/confirmar-correo.html',publicURL());link.searchParams.set('token',token);
   db.prepare('INSERT INTO email_tokens VALUES(?,?,?,NULL)').run(hash(token),row.id,Date.now()+72*3600000);
-  mailer.enqueue({applicationId:row.id,kind:'acuse',to:row.email,subject:'Zentrix · Confirma el correo de tu postulación',body:`Hola ${row.name},\n\nConfirma el correo de tu postulación abriendo el siguiente enlace y pulsando el botón:\n${link.href}\n\nEl enlace es válido durante 72 horas.\n\nZentrix Technologies`,key:'confirmacion:'+row.id+':'+Math.floor(Date.now()/300000)});
+  mailer.enqueue({applicationId:row.id,kind:'acuse',to:row.email,subject:'Devarelo · Confirma el correo de tu postulación',body:`Hola ${row.name},\n\nConfirma el correo de tu postulación abriendo el siguiente enlace y pulsando el botón:\n${link.href}\n\nEl enlace es válido durante 72 horas.\n\nDevarelo`,key:'confirmacion:'+row.id+':'+Math.floor(Date.now()/300000)});
   audit(req.session.userId,'reenvio_confirmacion',row.id);res.json({ok:true});
  });
  app.put('/api/admin/postulaciones/:id',(req,res)=>{
@@ -162,7 +162,7 @@ function createApplication(options={}){
   try{
    db.prepare('UPDATE applications SET status=?,notes=?,updated_at=? WHERE id=?').run(status,notes,now(),row.id);
    if(req.body.includeBank)db.prepare('UPDATE candidates SET in_bank=1,updated_at=? WHERE id=?').run(now(),row.candidate_id);
-   if(status==='seleccionada'&&req.body.notify===true){mailer.enqueue({applicationId:row.id,kind:'seleccion',to:row.email,subject:'Zentrix · Avance en tu postulación',body:`Hola ${row.name},\n\nEl equipo de Zentrix Technologies te ha seleccionado para continuar en el proceso de colaboración. Nos pondremos en contacto contigo para conversar sobre las condiciones y los siguientes pasos.\n\nEsta comunicación no sustituye la definición de las condiciones de vinculación.\n\nZentrix Technologies`,key:'seleccion:'+row.id});}
+   if(status==='seleccionada'&&req.body.notify===true){mailer.enqueue({applicationId:row.id,kind:'seleccion',to:row.email,subject:'Devarelo · Avance en tu postulación',body:`Hola ${row.name},\n\nEl equipo de Devarelo te ha seleccionado para continuar en el proceso de colaboración. Nos pondremos en contacto contigo para conversar sobre las condiciones y los siguientes pasos.\n\nEsta comunicación no sustituye la definición de las condiciones de vinculación.\n\nDevarelo`,key:'seleccion:'+row.id});}
    audit(req.session.userId,'revision_'+status,row.id);db.exec('COMMIT');
   }catch(error){db.exec('ROLLBACK');throw error;}
   res.json({ok:true});
@@ -203,7 +203,7 @@ function createApplication(options={}){
    db.prepare('INSERT INTO applications(id,candidate_id,offer_id,area,message,cv_file,cv_name,cv_size,consent,bank_consent,snapshot,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,candidateId,offerId,area,message,filename,cvName,file.size,1,bank,snapshot,now(),now());
    db.prepare('INSERT INTO email_tokens VALUES(?,?,?,NULL)').run(hash(token),id,Date.now()+72*3600000);
    const verification=new URL('/html/trabaja-con-nosotros/confirmar-correo.html',publicURL());verification.searchParams.set('token',token);
-   mailer.enqueue({applicationId:id,kind:'acuse',to:email,subject:'Zentrix · Recibimos tu postulación',body:`Hola ${name},\n\nRecibimos tu presentación y hoja de vida.\nReferencia: ${id}\n\nConfirma tu correo abriendo este enlace y pulsando el botón de confirmación:\n${verification.href}\n\nEl enlace es válido durante 72 horas. Si no enviaste una postulación, puedes ignorar este mensaje.\n\nZentrix Technologies`,key:'acuse:'+id});
+   mailer.enqueue({applicationId:id,kind:'acuse',to:email,subject:'Devarelo · Recibimos tu postulación',body:`Hola ${name},\n\nRecibimos tu presentación y hoja de vida.\nReferencia: ${id}\n\nConfirma tu correo abriendo este enlace y pulsando el botón de confirmación:\n${verification.href}\n\nEl enlace es válido durante 72 horas. Si no enviaste una postulación, puedes ignorar este mensaje.\n\nDevarelo`,key:'acuse:'+id});
    const hr=mailer.configuration().hrEmail;
    if(hr)mailer.enqueue({applicationId:id,kind:'aviso_interno',to:hr,subject:'Nueva postulación · '+name,body:`Hay una nueva postulación en el panel privado.\n\nNombre: ${name}\nÁrea: ${area}\nReferencia: ${id}\n\nRevisar: ${new URL('/admin/postulaciones.html?id='+id,publicURL()).href}\n\nLa hoja de vida requiere iniciar sesión.`,key:'interno:'+id});
    audit(null,'postulacion_recibida',id);db.exec('COMMIT');
@@ -213,7 +213,7 @@ function createApplication(options={}){
  app.post('/api/postulaciones/confirmar',applyLimiter,(req,res)=>{
   const token=clean(req.body.token,100);if(!/^[A-Za-z0-9_-]{43}$/.test(token))return res.status(400).json({error:'El enlace de confirmación no es válido.'});
   const entry=db.prepare('SELECT * FROM email_tokens WHERE hash=?').get(hash(token));
-  if(!entry||entry.expires<Date.now())return res.status(400).json({error:'El enlace venció o no es válido. Contacta a Zentrix para solicitar ayuda.'});
+  if(!entry||entry.expires<Date.now())return res.status(400).json({error:'El enlace venció o no es válido. Contacta a Devarelo para solicitar ayuda.'});
   if(!entry.used_at){db.exec('BEGIN');try{db.prepare('UPDATE email_tokens SET used_at=? WHERE hash=?').run(now(),hash(token));db.prepare('UPDATE applications SET email_verified=1 WHERE id=?').run(entry.application_id);const application=db.prepare('SELECT * FROM applications WHERE id=?').get(entry.application_id);const snapshot=JSON.parse(application.snapshot||'{}');db.prepare('UPDATE candidates SET name=?,phone=?,company=?,portfolio=?,bank_consent=max(bank_consent,?),updated_at=? WHERE id=?').run(snapshot.name||'',snapshot.phone||'',snapshot.company||'',snapshot.portfolio||'',application.bank_consent,now(),application.candidate_id);db.exec('COMMIT');}catch(error){db.exec('ROLLBACK');throw error;}}
   res.json({ok:true});
  });
