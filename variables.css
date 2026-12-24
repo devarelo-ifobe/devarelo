@@ -1,0 +1,6 @@
+/* Capa 1: identidad global, tipografía local y colores del menú. */
+@font-face{font-family:Montserrat;font-style:normal;font-weight:400;font-display:swap;src:url('../assets/vendor/fonts/montserrat-400.ttf') format('truetype')}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url('../assets/vendor/fonts/montserrat-500.ttf') format('truetype')}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:600;font-display:swap;src:url('../assets/vendor/fonts/montserrat-600.ttf') format('truetype')}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url('../assets/vendor/fonts/montserrat-700.ttf') format('truetype')}
+:root{--brand-navy:#0a1f44;--brand-blue:#0066ff;--brand-cyan:#00c6e8;--brand-gray:#6b7280;--text-main:#172b49;--text-muted:#5e6b7e;--surface-soft:#f5f7fa;--border-color:#e2e7ee;--menu-bg:#fff;--menu-text:#34445a;--menu-active:#0066ff;--bs-primary:#0066ff;--bs-primary-rgb:0,102,255;--bs-body-font-family:Montserrat,'Segoe UI',Arial,sans-serif;--bs-body-color:var(--text-main);--bs-body-bg:#fff;--bs-border-color:var(--border-color);--bs-link-color:#0057d8;--bs-link-hover-color:#003d9a}

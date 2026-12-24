@@ -1,0 +1,18 @@
+/* Capa 4: composiciones de las paginas interiores. La portada se define en portal.css. */
+.editorial-campaign{padding-top:32px}
+.editorial-campaign-frame{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:16px;background:var(--brand-navy)}
+.editorial-campaign figure{position:relative;min-height:280px;margin:0;background:#e8edf4;overflow:hidden}
+.editorial-campaign img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .5s}
+.editorial-campaign-frame:hover img{transform:scale(1.025)}
+.editorial-campaign figcaption{position:absolute;bottom:12px;left:16px;border-radius:4px;padding:3px 7px;background:#0a1f44bb;font-size:.55rem;letter-spacing:.03em;color:#fff}
+.editorial-campaign-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:34px 38px}
+.editorial-campaign-copy .overline{color:#96deef;font-size:.58rem}
+.editorial-campaign-copy h2{color:#fff;font-size:clamp(1.45rem,2.2vw,1.95rem);line-height:1.2;margin:14px 0}
+.editorial-campaign-copy p{font-size:.82rem;color:#c8d6e8;margin-bottom:21px;line-height:1.75}
+.editorial-campaign-copy .btn{font-size:.73rem;padding:11px 16px}
+@media(max-width:767.98px){.editorial-campaign{padding-top:24px}.editorial-campaign-frame{grid-template-columns:1fr}.editorial-campaign figure{min-height:190px;max-height:210px}.editorial-campaign-copy{padding:26px}.editorial-campaign-copy h2{font-size:1.5rem}.editorial-campaign-copy p{font-size:.79rem}}
+@media(prefers-reduced-motion:reduce){.editorial-campaign img{transition:none}.editorial-campaign-frame:hover img{transform:none}}
+.page-heading{background:var(--surface-soft);border-bottom:1px solid var(--border-color);padding-block:27px 61px}.breadcrumb{font-size:.72rem;margin-bottom:42px}.breadcrumb a{color:var(--text-muted);text-decoration:none}.breadcrumb-item.active{color:#34445a}.page-heading h1{margin:17px 0 22px;max-width:850px}.page-heading .lead{max-width:720px;margin-bottom:0;font-size:1.05rem}.solution-detail{padding-block:45px;margin:0;border-bottom:1px solid var(--border-color)}.solution-detail:first-child{padding-top:0}.solution-detail:last-child{border-bottom:0;padding-bottom:0}.solution-detail>div{padding-top:0}.solution-label{display:flex;align-items:center;gap:18px;margin-bottom:24px}.solution-label>span:last-child{font-size:.64rem;letter-spacing:.12em;color:#687c99;font-weight:600}.solution-detail h2{font-size:1.9rem}.solution-subtitle{font-size:.95rem;margin-bottom:0}.solution-detail .feature-list{margin-bottom:25px}.company-statement{background:var(--surface-soft);border:1px solid var(--border-color);border-left:3px solid var(--brand-blue);padding:36px;border-radius:4px;height:100%}.company-statement h2{font-size:1.9rem;margin:28px 0 22px}.company-statement p{font-size:.9rem;margin:0}.contact-guidance{margin-block:30px}.contact-guidance li{display:flex;gap:17px;margin:22px 0}.contact-guidance li>.bi{font-size:1.2rem;color:#075bd6;margin-top:3px}.contact-guidance strong{font-size:.84rem;font-weight:600}.contact-guidance p{font-size:.79rem;margin:3px 0 0}.contact-notice{display:flex;gap:13px;background:var(--surface-soft);border:1px solid var(--border-color);border-radius:6px;padding:18px}.contact-notice>.bi{color:#557397;margin-top:4px}.contact-notice p{font-size:.74rem;margin:0}
+
+@media(max-width:991.98px){.page-heading{padding-bottom:45px}.company-statement{max-width:650px}}
+@media(max-width:575.98px){.page-heading h1{font-size:2.25rem}.breadcrumb{margin-bottom:30px}.page-heading .lead{font-size:.95rem}.solution-detail{padding-block:32px}.solution-detail h2{font-size:1.65rem}.company-statement{padding:28px}.company-statement h2{font-size:1.65rem}}
