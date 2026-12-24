@@ -4,7 +4,7 @@ const port=Number(process.env.PORT||5173);
 const host=process.env.HOST||'127.0.0.1';
 const instance=createApplication();
 const server=instance.app.listen(port,host,()=>{
- console.log(`Zentrix: http://${host}:${port}`);
+ console.log(`Devarelo: http://${host}:${port}`);
  console.log(`Panel privado: http://${host}:${port}/admin/login.html`);
  console.log(`Primer acceso: ${instance.privateDirectory}\\primer-acceso.html`);
 });

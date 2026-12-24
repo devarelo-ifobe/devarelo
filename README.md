@@ -1,6 +1,6 @@
 > Integraci?n actual: Google Sheets + Apps Script. Consulta [docs/APPS-SCRIPT.md](docs/APPS-SCRIPT.md). Las instrucciones de Node/SQLite de este documento corresponden a la implementaci?n anterior.
 
-# Portal Zentrix Technologies
+# Portal Devarelo
 
 ## Trabaja con nosotros
 
@@ -8,7 +8,7 @@ Página independiente: `html/trabaja-con-nosotros/trabaja-con-nosotros.html`. In
 
 **Cada opción tiene un HTML independiente y con nombre propio.** Solo Inicio usa `index.html`. Ver `docs/ESTRUCTURA-HTML.md` para el árbol completo de los 15 documentos y sus recursos compartidos.
 
-La portada sigue una estructura de portal comercial: navegación en dos niveles, campañas con fotografía, catálogo por servicio y accesos rápidos. La identidad visual pertenece a Zentrix; la referencia de composición proporcionada fue https://www.tigo.com.co/.
+La portada sigue una estructura de portal comercial: navegación en dos niveles, campañas con fotografía, catálogo por servicio y accesos rápidos. La identidad visual pertenece a Devarelo; la referencia de composición proporcionada fue https://www.tigo.com.co/.
 
 Verificación: `npm run check` comprueba enlaces, anclas, componentes compartidos, fuentes e iconos locales, búsqueda con acentos y rutas en subcarpetas o archivos locales. No sustituye una revisión visual en navegador.
 

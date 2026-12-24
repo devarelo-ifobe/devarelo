@@ -1,8 +1,8 @@
 {
-  "name": "zentrix-portal",
+  "name": "Devarelo-portal",
   "version": "2.0.0",
   "private": true,
-  "description": "Portal corporativo de Zentrix Technologies con Bootstrap",
+  "description": "Portal corporativo de Devarelo con Bootstrap",
   "scripts": {
     "start": "node server.cjs",
     "build:pages": "node scripts/generar-paginas.cjs",
