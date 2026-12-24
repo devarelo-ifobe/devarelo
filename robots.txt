@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devarelo-ifobe.github.io/devarelo/sitemap.xml
