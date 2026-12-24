@@ -20,7 +20,7 @@ document.getElementById('site-header').innerHTML = `
     <div class="utility-links"><a class="utility-method" href="${portalURL('html/trabaja-con-nosotros/trabaja-con-nosotros.html')}">Trabaja con nosotros</a><button type="button" data-bs-toggle="offcanvas" data-bs-target="#help-panel" aria-controls="help-panel">${menuIcon('question-circle')}Centro de ayuda</button><a href="${portalURL('html/contacto/contacto.html')}">${menuIcon('chat-dots')}Contacto</a></div>
   </div></div>
   <nav class="navbar navbar-expand-lg" aria-label="Navegación principal"><div class="container">
-    <a class="navbar-brand devarelo-brand" href="${portalURL('index.html')}"><img src="${portalURL('assets/images/logo-devarelo.png')}" alt="Devarelo, inicio" width="77" height="70"><span class="devarelo-wordmark" aria-hidden="true"><span class="devarelo-name">Devarelo</span><span class="devarelo-tagline">TECNOLOGY</span></span></a>
+    <a class="navbar-brand devarelo-brand" href="${portalURL('index.html')}"><img src="${portalURL('assets/images/logo-devarelo.png')}" alt="Devarelo, inicio" width="42" height="42" style="width:42px;height:42px;max-width:42px"><span class="devarelo-wordmark" aria-hidden="true"><span class="devarelo-name">Devarelo</span><span class="devarelo-tagline">TECNOLOGY</span></span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir o cerrar menú"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="main-nav">
       <ul class="navbar-nav">
